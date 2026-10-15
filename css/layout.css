@@ -1,0 +1,274 @@
+/* =========================================================
+   layout.css — navbar, mobile menu, section scaffolding, footer
+   ========================================================= */
+
+/* ---------------- Navbar ---------------- */
+.nav-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0; right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1.6rem);
+  width: min(100%, 1080px);
+  padding: .5rem .7rem .5rem 1.1rem;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) ease;
+}
+
+.nav.is-hidden { transform: translateY(-140%); }
+
+.brand-mark {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: .2rem;
+  margin-inline: auto;
+}
+
+.nav-links a {
+  display: block;
+  padding: .45rem .75rem;
+  border-radius: var(--r-pill);
+  font-size: .93rem;
+  color: var(--muted);
+  transition: color var(--t-fast) ease, background var(--t-fast) ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-current { color: var(--text); background: rgba(124, 92, 255, .14); }
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-left: auto;
+}
+
+/* language switch with sliding highlight */
+.lang-switch {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: rgba(124, 92, 255, .12);
+  border: 1px solid var(--line);
+}
+
+.lang-pill {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: var(--r-pill);
+  background: var(--grad);
+  transition: transform .3s var(--ease-spring);
+}
+
+[data-lang="fr"] .lang-pill { transform: translateX(100%); }
+
+.lang-btn {
+  position: relative;
+  z-index: 1;
+  min-width: 34px;
+  padding: .22rem .4rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: var(--r-pill);
+  transition: color var(--t-fast) ease;
+}
+
+.lang-btn.is-active { color: #fff; }
+
+/* icon buttons */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04);
+  color: var(--muted);
+  transition: color var(--t-fast) ease, border-color var(--t-fast) ease,
+              transform var(--t-fast) var(--ease-spring), background var(--t-fast) ease;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: rgba(124, 92, 255, .16);
+  transform: translateY(-2px);
+}
+
+.ico-sun, .ico-moon { position: absolute; font-size: 1.05rem; transition: opacity var(--t-fast) ease, transform var(--t-med) var(--ease-spring); }
+[data-theme="dark"] .ico-sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .ico-moon { opacity: 0; transform: rotate(-70deg) scale(.4); position: static; display: none; }
+[data-theme="light"] .ico-sun { display: none; }
+[data-theme="light"] .ico-moon { opacity: 1; }
+
+.kbd-hint {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: .35rem .55rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04);
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  padding: .1rem .35rem;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.burger { display: inline-flex; }
+.burger .ico-x { display: none; }
+.burger.is-open .ico-menu { display: none; }
+.burger.is-open .ico-x { display: block; }
+
+/* ---------------- Mobile menu ---------------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  display: grid;
+  place-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg-0) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity var(--t-med) ease;
+}
+
+.mobile-menu[hidden] { display: none; }
+.mobile-menu.is-open { opacity: 1; }
+
+.mobile-menu ul { display: grid; gap: .4rem; }
+
+.mobile-menu a {
+  display: block;
+  padding: .55rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 7vw, 2.2rem);
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: var(--r-md);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: color var(--t-fast) ease, background var(--t-fast) ease;
+}
+
+.mobile-menu.is-open a {
+  animation: menu-in .5s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.mobile-menu a:hover { color: var(--text); background: rgba(124, 92, 255, .14); }
+
+.mm-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+}
+
+/* ---------------- Section grids (shared) ---------------- */
+.proj-grid,
+.cert-grid,
+.edu-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.contact-cards { display: grid; gap: 1rem; }
+
+/* ---------------- Footer ---------------- */
+.footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-block: 2.2rem;
+  background: color-mix(in srgb, var(--bg-1) 65%, transparent);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+}
+
+.footer-nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.footer-nav a { color: var(--muted); font-size: .92rem; transition: color var(--t-fast) ease; }
+.footer-nav a:hover { color: var(--text); }
+
+.footer-copy {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-left: auto;
+}
+
+.to-top { margin-left: auto; }
+.footer-copy + .to-top { margin-left: 0; }
+
+/* ---------------- Breakpoints ---------------- */
+@media (min-width: 640px) {
+  .kbd-hint { display: inline-flex; }
+  .contact-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .proj-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .edu-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+  .burger { display: none; }
+  .mobile-menu { display: none !important; }
+
+  .proj-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { grid-template-columns: .9fr 1.1fr; align-items: start; }
+  .contact-cards { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,104 @@
+/* =========================================================
+   variables.css — design tokens, themes (dark default + light)
+   Concept: "The Engineer's Workbench in the Cloud"
+   ========================================================= */
+
+:root {
+  /* surfaces */
+  --bg-0: #070914;      /* deep midnight */
+  --bg-1: #0d1122;      /* surfaces */
+  --bg-2: #141a33;      /* cards */
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .16);
+
+  /* text */
+  --text: #e8ecff;
+  --muted: #8f9ac2;
+
+  /* accents */
+  --violet: #7c5cff;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --orange: #ff8a3d;
+  --pink: #ff4d8d;
+  --lime: #a3e635;
+  --red: #ef4444;
+
+  --grad: linear-gradient(120deg, #7c5cff 0%, #3b82f6 45%, #22d3ee 100%);
+  --grad-warm: linear-gradient(120deg, #ff8a3d, #ff4d8d);
+
+  /* glass */
+  --glass-bg: rgba(20, 26, 51, .55);
+  --glass-blur: 16px;
+  --glow-violet: 0 0 0 1px rgba(124, 92, 255, .25), 0 18px 50px -20px rgba(124, 92, 255, .55);
+
+  /* radii / spacing */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* type */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --fs-sm: .85rem;
+  --fs-base: 1rem;
+  --fs-md: 1.075rem;
+  --fs-lg: clamp(1.25rem, 2vw, 1.6rem);
+  --fs-xl: clamp(1.6rem, 3vw, 2.2rem);
+  --fs-2xl: clamp(2.2rem, 5vw, 3.4rem);
+  --fs-hero: clamp(2.9rem, 8.5vw, 6.2rem);
+
+  /* layout */
+  --container: 1200px;
+  --nav-h: 72px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: .18s;
+  --t-med: .35s;
+  --t-slow: .8s;
+
+  /* backdrop */
+  --aurora-opacity: .55;
+  --grid-opacity: .35;
+  --shadow-card: 0 24px 60px -30px rgba(0, 0, 0, .85);
+}
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  --bg-0: #f6f7fd;
+  --bg-1: #ffffff;
+  --bg-2: #ffffff;
+  --line: rgba(18, 22, 43, .10);
+  --line-strong: rgba(18, 22, 43, .2);
+
+  --text: #12162b;
+  --muted: #5a6486;
+
+  --violet: #6a49f0;
+  --blue: #2f6fe4;
+  --cyan: #0891b2;
+  --orange: #f97316;
+
+  --glass-bg: rgba(255, 255, 255, .72);
+  --glow-violet: 0 0 0 1px rgba(106, 73, 240, .18), 0 18px 40px -22px rgba(106, 73, 240, .45);
+
+  --aurora-opacity: .38;
+  --grid-opacity: .5;
+  --shadow-card: 0 20px 45px -28px rgba(18, 22, 43, .45);
+}
